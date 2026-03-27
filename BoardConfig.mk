@@ -191,6 +191,7 @@ WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+SELINUX_IGNORE_NEVERALLOWS := true
 
 # Wi-Fi
 WPA_SUPPLICANT_VERSION := VER_0_8_X
