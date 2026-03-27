@@ -1,0 +1,30 @@
+From b977e9751d053613121b6d38c4b0e50ae21a97d3 Mon Sep 17 00:00:00 2001
+From: Crave <aosp@crave.io>
+Date: Fri, 27 Mar 2026 20:03:26 +0000
+Subject: [PATCH] audio: AidlConversion: Intercept invalid 0x3 input mask
+
+Signed-off-by: Crave <aosp@crave.io>
+---
+ media/audioaidlconversion/AidlConversionCppNdk.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/media/audioaidlconversion/AidlConversionCppNdk.cpp b/media/audioaidlconversion/AidlConversionCppNdk.cpp
+index 7ea51ff..1618f7f 100644
+--- a/media/audioaidlconversion/AidlConversionCppNdk.cpp
++++ b/media/audioaidlconversion/AidlConversionCppNdk.cpp
+@@ -930,6 +930,12 @@ int legacy2aidl_audio_channel_mask_t_bits_AudioChannelLayout_layout(
+ 
+ ConversionResult<AudioChannelLayout> legacy2aidl_audio_channel_mask_t_AudioChannelLayout(
+         audio_channel_mask_t legacy, bool isInput) {
++
++    // Intercept invalid MTK legacy input mask (0x3) and convert to AUDIO_CHANNEL_IN_STEREO (0xC)
++    if (isInput && (static_cast<uint32_t>(legacy) == 0x3)) {
++        legacy = static_cast<audio_channel_mask_t>(0xC); 
++    }
++
+     using DirectMap = std::map<audio_channel_mask_t, AudioChannelLayout>;
+     using Tag = AudioChannelLayout::Tag;
+     static const DirectMap mInAndVoice = make_DirectMap(
+-- 
+2.51.0
+
